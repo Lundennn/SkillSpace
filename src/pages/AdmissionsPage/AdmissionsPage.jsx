@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import socialIcon from '../../assets/workspace/0cd11.png';
 import searchIcon from '../../assets/portfolio/search.svg';
 import chevronIcon from '../../assets/portfolio/chevron.svg';
@@ -6,30 +6,9 @@ import universityIcon from '../../assets/admissions/university.svg';
 import { SiteFooter } from '../../components/layout/SiteFooter';
 import { WorkspaceHeader } from '../../components/workspace/WorkspaceHeader';
 import { demoProfile, readProfile, subjects as defaultSubjects } from '../../components/workspace/demoData';
+import { admissionsPrograms, additionalPoints, examForecast } from '../../components/workspace/admissionsData';
+import { readFavoriteProgramIds, saveFavoriteProgramIds } from '../../components/workspace/favoritesStore';
 import './AdmissionsPage.css';
-
-const programs = [
-  {
-    id: 'itmo-ai', university: 'Университет ИТМО', name: 'Искусственный интеллект', code: '01.03.02',
-    subjects: ['Математика', 'Информатика', 'Русский язык'], match: 94,
-    reason: 'До +10 баллов за олимпиады', passing: 282, budget: 115, initialFavorite: true,
-  },
-  {
-    id: 'hse-data', university: 'НИУ ВШЭ — Санкт-Петербург', name: 'Прикладной анализ данных', code: '01.03.02',
-    subjects: ['Математика', 'Информатика', 'Русский язык'], match: 89,
-    reason: 'До +10 баллов за портфолио', passing: 276, budget: 80,
-  },
-  {
-    id: 'spbpu-engineering', university: 'СПбПУ Петра Великого', name: 'Программная инженерия', code: '09.03.04',
-    subjects: ['Математика', 'Информатика', 'Русский язык'], match: 86,
-    reason: 'ГТО и волонтёрство: до +7', passing: 261, budget: 132,
-  },
-  {
-    id: 'spbu-math', university: 'СПбГУ', name: 'Математика и компьютерные науки', code: '02.03.01',
-    subjects: ['Математика', 'Информатика', 'Русский язык'], match: 82,
-    reason: 'Олимпиады: БВИ или 100 баллов', passing: 287, budget: 95,
-  },
-];
 
 const subjectOptions = ['Математика', 'Информатика', 'Русский язык'];
 const scoreOptions = [250, 260, 270, 280, 290];
@@ -82,12 +61,14 @@ export function AdmissionsPage() {
   const [query, setQuery] = useState('');
   const [maxPassing, setMaxPassing] = useState('all');
   const [subject, setSubject] = useState('all');
-  const [favorites, setFavorites] = useState(() => new Set(programs.filter((item) => item.initialFavorite).map((item) => item.id)));
+  const [favorites, setFavorites] = useState(readFavoriteProgramIds);
   const visibleSubjects = profile.subjects?.length ? profile.subjects : defaultSubjects;
+
+  useEffect(() => saveFavoriteProgramIds(favorites), [favorites]);
 
   const filteredPrograms = useMemo(() => {
     const search = query.trim().toLocaleLowerCase('ru');
-    return programs.filter((program) => {
+    return admissionsPrograms.filter((program) => {
       const matchesSearch = !search || `${program.university} ${program.name} ${program.code}`.toLocaleLowerCase('ru').includes(search);
       const matchesScore = maxPassing === 'all' || program.passing <= Number(maxPassing);
       const matchesSubject = subject === 'all' || program.subjects.includes(subject);
@@ -121,9 +102,9 @@ export function AdmissionsPage() {
             <p>Программы учитывают твои интересы, выбранные предметы ЕГЭ и достижения из портфолио.</p>
           </div>
           <div className="admissions-intro__metrics" aria-label="Твой прогноз">
-            <div><strong>273</strong><span>прогноз ЕГЭ</span></div>
+            <div><strong>{examForecast}</strong><span>прогноз ЕГЭ</span></div>
             <i aria-hidden="true" />
-            <div><strong>+15</strong><span>доп. баллов</span></div>
+            <div><strong>+{additionalPoints}</strong><span>доп. баллов</span></div>
           </div>
         </section>
 

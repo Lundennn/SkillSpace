@@ -22,6 +22,7 @@ const dashboardLinks = [
   ['Обзор', '/dashboard'],
   ['Возможности', '/opportunities'],
   ['Поступление', '/admissions'],
+  ['Избранное', '/favorites'],
   ['Портфолио', '/dashboard#portfolio'],
 ];
 
@@ -29,7 +30,7 @@ const portfolioLinks = [
   ['Обзор', '/dashboard'],
   ['Возможности', '/opportunities'],
   ['Поступление', '/admissions'],
-  ['Избранное', '/dashboard#cases'],
+  ['Избранное', '/favorites'],
   ['Портфолио', '/portfolio'],
 ];
 

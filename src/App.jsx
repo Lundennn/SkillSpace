@@ -14,6 +14,7 @@ import { PasswordRecoveryPage } from './pages/PasswordRecoveryPage/PasswordRecov
 import { PortfolioPage } from './pages/PortfolioPage/PortfolioPage';
 import { OpportunitiesPage } from './pages/OpportunitiesPage/OpportunitiesPage';
 import { AdmissionsPage } from './pages/AdmissionsPage/AdmissionsPage';
+import { FavoritesPage } from './pages/FavoritesPage/FavoritesPage';
 
 const Router = import.meta.env.MODE === 'github-pages' ? HashRouter : BrowserRouter;
 
@@ -41,6 +42,7 @@ function App() {
         <Route path="/portfolio" element={<PortfolioPage />} />
         <Route path="/opportunities" element={<OpportunitiesPage />} />
         <Route path="/admissions" element={<AdmissionsPage />} />
+        <Route path="/favorites" element={<FavoritesPage />} />
         <Route path="/profile" element={<DashboardPage profileOnly />} />
         <Route path="/account" element={<AccountPage session={session} onSignOut={setSession} />} />
         <Route path="/2fa" element={<TwoFactorPage />} />
