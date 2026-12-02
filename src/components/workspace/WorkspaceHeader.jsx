@@ -21,14 +21,14 @@ export function WorkspaceBrand({ onboarding = false, skillspace = false }) {
 const dashboardLinks = [
   ['Обзор', '/dashboard'],
   ['Возможности', '/opportunities'],
-  ['Поступление', '/dashboard#events'],
+  ['Поступление', '/admissions'],
   ['Портфолио', '/dashboard#portfolio'],
 ];
 
 const portfolioLinks = [
   ['Обзор', '/dashboard'],
   ['Возможности', '/opportunities'],
-  ['Поступление', '/dashboard#events'],
+  ['Поступление', '/admissions'],
   ['Избранное', '/dashboard#cases'],
   ['Портфолио', '/portfolio'],
 ];
