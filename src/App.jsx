@@ -9,6 +9,7 @@ import { LoginPage } from './pages/LoginPage/LoginPage';
 import { EmailConfirmPage } from './pages/EmailConfirm/EmailConfirmPage';
 import { EmailConfirmationSuccessfulPage } from './pages/EmailConfirmationSuccessful/EmailConfirmationSuccessfulPage';
 import { TwoFactorPage } from './pages/TwoFactorPage/TwoFactorPage';
+import { ErrorPage } from './pages/ErrorPage/ErrorPage';
 
 const Router = import.meta.env.MODE === 'github-pages' ? HashRouter : BrowserRouter;
 
@@ -35,9 +36,10 @@ function App() {
         <Route path="/profile" element={<DashboardPage profileOnly />} />
         <Route path="/account" element={<AccountPage session={session} onSignOut={setSession} />} />
         <Route path="/2fa" element={<TwoFactorPage />} />
+        <Route path="/404" element={<ErrorPage status={404} />} />
+        <Route path="/500" element={<ErrorPage status={500} />} />
 
-        {/* Защитный редирект для несуществующих маршрутов */}
-        <Route path="*" element={<Navigate to="/register" replace />} />
+        <Route path="*" element={<ErrorPage status={404} />} />
       </Routes>
     </Router>
   );
