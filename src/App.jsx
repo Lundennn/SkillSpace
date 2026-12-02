@@ -12,6 +12,7 @@ import { TwoFactorPage } from './pages/TwoFactorPage/TwoFactorPage';
 import { ErrorPage } from './pages/ErrorPage/ErrorPage';
 import { PasswordRecoveryPage } from './pages/PasswordRecoveryPage/PasswordRecoveryPage';
 import { PortfolioPage } from './pages/PortfolioPage/PortfolioPage';
+import { OpportunitiesPage } from './pages/OpportunitiesPage/OpportunitiesPage';
 
 const Router = import.meta.env.MODE === 'github-pages' ? HashRouter : BrowserRouter;
 
@@ -37,6 +38,7 @@ function App() {
         <Route path="/onboarding" element={<OnboardingPage />} />
         <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/portfolio" element={<PortfolioPage />} />
+        <Route path="/opportunities" element={<OpportunitiesPage />} />
         <Route path="/profile" element={<DashboardPage profileOnly />} />
         <Route path="/account" element={<AccountPage session={session} onSignOut={setSession} />} />
         <Route path="/2fa" element={<TwoFactorPage />} />

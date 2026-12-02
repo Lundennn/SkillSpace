@@ -20,14 +20,14 @@ export function WorkspaceBrand({ onboarding = false, skillspace = false }) {
 
 const dashboardLinks = [
   ['Обзор', '/dashboard'],
-  ['Возможности', '/dashboard#professions'],
+  ['Возможности', '/opportunities'],
   ['Поступление', '/dashboard#events'],
   ['Портфолио', '/dashboard#portfolio'],
 ];
 
 const portfolioLinks = [
   ['Обзор', '/dashboard'],
-  ['Возможности', '/dashboard#professions'],
+  ['Возможности', '/opportunities'],
   ['Поступление', '/dashboard#events'],
   ['Избранное', '/dashboard#cases'],
   ['Портфолио', '/portfolio'],
@@ -42,13 +42,13 @@ export function WorkspaceHeader({ profile, page = 'dashboard' }) {
   return (
     <header className="workspace-header">
       <div className="workspace-container workspace-header__inner">
-        <WorkspaceBrand skillspace={page === 'portfolio'} />
+        <WorkspaceBrand skillspace={page !== 'dashboard'} />
         <button className="workspace-menu-button" type="button" onClick={() => setOpen(!open)}
           aria-label={open ? 'Закрыть меню' : 'Открыть меню'} aria-expanded={open} aria-controls="workspace-nav">
           {open ? '×' : '☰'}
         </button>
         <nav className={`workspace-nav ${open ? 'workspace-nav--open' : ''}`} id="workspace-nav" aria-label="Разделы платформы">
-          {(page === 'portfolio' ? portfolioLinks : dashboardLinks).map(([label, to]) => (
+          {(page === 'dashboard' ? dashboardLinks : portfolioLinks).map(([label, to]) => (
             <NavLink key={label} to={to} end={!to.includes('#')} onClick={() => setOpen(false)} className={({ isActive }) => isActive && !to.includes('#') ? 'is-active' : ''}>{label}</NavLink>
           ))}
         </nav>
