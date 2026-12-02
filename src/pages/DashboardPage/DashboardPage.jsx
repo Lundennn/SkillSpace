@@ -1,5 +1,5 @@
 import socialIcon from '../../assets/workspace/0cd11.png';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { SiteFooter } from '../../components/layout/SiteFooter';
 import { WorkspaceHeader } from '../../components/workspace/WorkspaceHeader';
@@ -14,8 +14,10 @@ function ProfessionSection() {
   const profession = professions[selected];
   return (
     <section className="profession-card" id="professions" aria-labelledby="professions-title">
-      <p className="workspace-eyebrow">Выбор траектории</p>
-      <h2 id="professions-title">Примерь профессию</h2>
+      <div className="profession-card__heading">
+        <div><p className="workspace-eyebrow">Выбор траектории</p><h2 id="professions-title">Примерь профессию</h2></div>
+        <span>{String(selected + 1).padStart(2, '0')} / {String(professions.length).padStart(2, '0')}</span>
+      </div>
       <div className="profession-tabs" role="tablist" aria-label="Профессии">
         {professions.map((item, index) => (
           <button type="button" key={item.name} id={`profession-tab-${index}`} role="tab"
@@ -45,11 +47,85 @@ function ProfessionSection() {
         <div className="profession-details__studies">
           <p className="workspace-field-label">Направления обучения</p>
           <ul>{profession.studies.map((study) => <li key={study}>{study}</li>)}</ul>
-          <p className="workspace-field-label">Вузы в Томске</p>
+          <p className="workspace-field-label">Вузы в Санкт-Петербурге</p>
           <ul>{profession.universities.map((university) => <li key={university}>{university}</li>)}</ul>
           <p className="workspace-field-label">ЕГЭ</p>
           <p>{profession.exams}</p>
         </div>
+      </div>
+    </section>
+  );
+}
+
+function CareerRating() {
+  return (
+    <aside className="career-rating" aria-label="Карьерный рейтинг">
+      <div className="career-rating__top">
+        <span className="career-rating__icon"><DesignIcon name="ratingLevel" /></span>
+        <span className="career-rating__level">Уровень 04</span>
+      </div>
+      <p className="career-rating__label">Карьерный рейтинг</p>
+      <div className="career-rating__score"><strong>1 240</strong><span>+180 за месяц</span></div>
+      <div className="career-rating__progress" role="progressbar" aria-label="Прогресс до следующего уровня" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100">
+        <span />
+      </div>
+      <p className="career-rating__hint">260 баллов до следующего уровня</p>
+    </aside>
+  );
+}
+
+function AchievementSection() {
+  const inputRef = useRef(null);
+  const [file, setFile] = useState(null);
+  const [notice, setNotice] = useState('');
+
+  function acceptFile(candidate) {
+    if (!candidate) return;
+    if (!/\.(pdf|docx|jpe?g|png)$/i.test(candidate.name)) {
+      setFile(null);
+      setNotice('Подойдут файлы PDF, DOCX, JPG или PNG.');
+      if (inputRef.current) inputRef.current.value = '';
+      return;
+    }
+    if (candidate.size > 20 * 1024 * 1024) {
+      setFile(null);
+      setNotice('Файл больше 20 МБ. Выберите файл меньшего размера.');
+      if (inputRef.current) inputRef.current.value = '';
+      return;
+    }
+    setFile(candidate);
+    setNotice(`${candidate.name} выбран. Загрузка появится после подключения сервиса портфолио.`);
+  }
+
+  function handleDrop(event) {
+    event.preventDefault();
+    acceptFile(event.dataTransfer.files?.[0]);
+  }
+
+  return (
+    <section className="achievement-panel" aria-labelledby="achievement-title">
+      <div className="achievement-panel__copy">
+        <p className="workspace-eyebrow">Портфолио</p>
+        <h2 id="achievement-title">Добавьте достижения</h2>
+        <p className="achievement-panel__description">Дипломы, сертификаты и проекты помогают точнее определить навыки и могут дать дополнительные баллы при поступлении.</p>
+        <div className="achievement-panel__stats" aria-label="Статистика портфолио">
+          <div><strong>04</strong><span>документов</span></div>
+          <i aria-hidden="true" />
+          <div><strong>+15</strong><span>возможных баллов</span></div>
+        </div>
+        <Link className="achievement-panel__link" to="/dashboard#portfolio">Открыть всё портфолио <DesignIcon name="portfolioArrow" /></Link>
+      </div>
+      <div className="achievement-panel__upload">
+        <label className="achievement-upload" htmlFor="achievement-file" onDragOver={(event) => event.preventDefault()} onDrop={handleDrop}>
+          <span className="achievement-upload__icon"><DesignIcon name="upload" /></span>
+          <span className="achievement-upload__copy">
+            <strong>{file ? file.name : 'Загрузить документ'}</strong>
+            <span>PDF, DOCX, JPG или PNG · до 20 МБ</span>
+            <span className="achievement-upload__prompt">Выбрать файлы или перетащить сюда</span>
+          </span>
+          <input ref={inputRef} id="achievement-file" type="file" accept=".pdf,.docx,.jpg,.jpeg,.png" onChange={(event) => acceptFile(event.target.files?.[0])} />
+        </label>
+        <p className="workspace-status achievement-panel__notice" role="status">{notice}</p>
       </div>
     </section>
   );
@@ -91,7 +167,7 @@ function PortfolioSection() {
     <section className="portfolio-banner" id="portfolio" aria-labelledby="portfolio-title">
       <div>
         <p className="workspace-eyebrow">Моё портфолио</p>
-        <h2 id="portfolio-title">Достижения, которые работают на поступление</h2>
+        <h2 id="portfolio-title">Достижения, которые работают на поступление.</h2>
         <p>Собирай сертификаты, кейсы и результаты олимпиад в одном месте.</p>
         <button className="workspace-button workspace-button--dark" type="button" aria-expanded={expanded}
           aria-controls="portfolio-details" onClick={() => setExpanded(!expanded)}>
@@ -132,22 +208,33 @@ export function DashboardPage({ profileOnly = false }) {
     <div className={`workspace-page ${profileOnly ? 'workspace-page--profile' : ''}`}>
       <WorkspaceHeader profile={profile} />
       <main className="workspace-container workspace-main">
-        {!profileOnly && <section className="workspace-welcome">
-          <p className="workspace-eyebrow">Личный кабинет</p>
-          <h1>Привет, {firstName}<br /><em>Куда двигаемся дальше?</em></h1>
-          <p>Твой профиль заполнен на 82%. Уточни интересы и реши новый кейс — рекомендации станут ещё точнее.</p>
-          <div className="workspace-welcome__actions">
-            <Link className="workspace-button workspace-button--lime" to="/dashboard#professions">Выбрать профессию <DesignIcon name="arrow" /></Link>
-            <Link className="workspace-button workspace-button--outline" to="/dashboard#cases">Открыть кейсы</Link>
-          </div>
-        </section>}
+        {!profileOnly && <div className="workspace-hero-grid">
+          <section className="workspace-welcome">
+            <p className="workspace-eyebrow">Личный кабинет / весна 2026</p>
+            <h1>Привет, {firstName}.<br /><em>Куда двигаемся дальше?</em></h1>
+            <p>Твой профиль заполнен на 82%. Уточни интересы и реши новый кейс — рекомендации станут ещё точнее.</p>
+            <div className="workspace-welcome__actions">
+              <Link className="workspace-button workspace-button--lime" to="/dashboard#professions">Выбрать профессию <DesignIcon name="arrow" /></Link>
+              <Link className="workspace-button workspace-button--outline" to="/dashboard#cases">Открыть кейсы</Link>
+            </div>
+          </section>
+          <CareerRating />
+        </div>}
         {profileOnly ? <ProfileCard profile={profile} expanded /> : (
           <div className="workspace-overview"><ProfileCard profile={profile} /><ProfessionSection /></div>
         )}
+        {!profileOnly && <AchievementSection />}
         <CaseSection />
         {!profileOnly && <><EventsSection /><PortfolioSection /></>}
       </main>
-      <SiteFooter socialIcon={socialIcon} />
+      {profileOnly ? <SiteFooter socialIcon={socialIcon} /> : (
+        <footer className="workspace-dashboard-footer">
+          <div className="workspace-container workspace-dashboard-footer__inner">
+            <span>Траектория / личный кабинет</span>
+            <Link to="/login">Выйти из профиля</Link>
+          </div>
+        </footer>
+      )}
     </div>
   );
 }
