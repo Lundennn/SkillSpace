@@ -13,6 +13,7 @@ export const AuthLayout = ({
                              footerText,
                              footerLinkText,
                              footerLinkTo,
+                             promoArtwork,
                              children,
                            }) => {
   return (
@@ -48,27 +49,8 @@ export const AuthLayout = ({
           </div>
 
           <div className="auth-promo__chart" aria-hidden="true">
-            <svg
-              viewBox="0 0 600 320"
-              fill="none"
-              preserveAspectRatio="none"
-              className="chart-svg"
-            >
-              <polyline
-                points="-10,315 85,225 140,275 245,165 300,215 405,105 460,155 615,5"
-                stroke="var(--color-primary)"
-                strokeWidth="22"
-                strokeLinecap="square"
-                strokeLinejoin="miter"
-              />
-              <polyline
-                points="150,350 250,250 300,285 415,175 465,215 615,75"
-                stroke="var(--color-accent)"
-                strokeWidth="20"
-                strokeLinecap="square"
-                strokeLinejoin="miter"
-              />
-            </svg>
+            {promoArtwork?.blue && <img className="auth-promo__art auth-promo__art--blue" src={promoArtwork.blue} alt="" />}
+            {promoArtwork?.lime && <img className="auth-promo__art auth-promo__art--lime" src={promoArtwork.lime} alt="" />}
           </div>
         </section>
 

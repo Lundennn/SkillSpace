@@ -8,7 +8,7 @@ import './TwoFactorPage.css';
 
 import qrCodeImg from '../../assets/qr-code.svg';
 
-const SECRET_KEY = 'TRAE-K7QP-M4VX-2B6D';
+const SECRET_KEY = 'TRAE-K7QP-M4NX-2B6D';
 
 export const TwoFactorPage = () => {
   const [code, setCode] = useState('');
@@ -37,71 +37,58 @@ export const TwoFactorPage = () => {
       backText="Ко входу"
       backTo="/login"
       pageTitle="Двухэтапная"
-      pageTitleAccent="аутентификация"
+      pageTitleAccent="аутентификация."
       pageSubtitle="Добавьте аккаунт в приложение-аутентификатор, затем введите код для проверки."
-      cardMaxWidth="640px"
+      cardMaxWidth="1024px"
+      pageClassName="two-factor-layout"
+      cardClassName="two-factor-card"
     >
-      {/* Блок с QR-кодом */}
-      <div className="two-factor-qr-section">
-        <div className="two-factor-qr-box" aria-hidden="true">
-          <img
-            src={qrCodeImg}
-            alt="QR-код для настройки 2FA"
-            style={{
-              width: '100%',
-              height: '100%',
-              objectFit: 'contain',
-              display: 'block'
-            }}
+      <div className="two-factor-setup">
+        <div className="two-factor-qr-section">
+          <div className="two-factor-qr-box" aria-hidden="true">
+            <img src={qrCodeImg} alt="QR-код для настройки 2FA" />
+          </div>
+          <p className="two-factor-qr-caption">Отсканируйте QR-код</p>
+        </div>
+
+        <div className="form-divider" role="separator">
+          <span>ИЛИ СКОПИРУЙТЕ КОД</span>
+        </div>
+
+        <div className="two-factor-secret-box">
+          <code className="two-factor-secret-code">{SECRET_KEY}</code>
+          <button type="button" className="two-factor-copy-btn" onClick={handleCopy}>
+            <Icon name={copied ? 'check' : 'copy'} size={15} />
+            <span>{copied ? 'Скопировано' : 'Копировать'}</span>
+          </button>
+        </div>
+      </div>
+
+      <section className="two-factor-form-panel">
+        <form className="two-factor-form" onSubmit={handleSubmit} noValidate>
+          <div className="two-factor-form-header">
+            <h2 className="two-factor-form-title">Введите код из приложения</h2>
+            <p className="two-factor-form-subtitle">Код обновляется каждые 30 секунд.</p>
+          </div>
+
+          <CodeInput
+            id="totp-code"
+            label="ОДНОРАЗОВЫЙ КОД"
+            value={code}
+            onChange={setCode}
+            hint="Только 6 цифр"
           />
-        </div>
-        <p className="two-factor-qr-caption">Отсканируйте QR-код</p>
-      </div>
 
-      {/* Разделитель */}
-      <div className="form-divider" role="separator">
-        <span>ИЛИ СКОПИРУЙТЕ КОД</span>
-      </div>
+          <Button type="submit" variant="accent" disabled={!isCodeComplete}>
+            <span>Подтвердить и войти</span>
+            <Icon name="arrow-right" size={16} />
+          </Button>
+          <footer className="two-factor-footer">
+            Не закрывайте эту страницу, пока не сохраните аккаунт в приложении.
+          </footer>
+        </form>
+      </section>
 
-      {/* Секретный ключ для копирования */}
-      <div className="two-factor-secret-box">
-        <code className="two-factor-secret-code">{SECRET_KEY}</code>
-        <button
-          type="button"
-          className="two-factor-copy-btn"
-          onClick={handleCopy}
-        >
-          <Icon name={copied ? 'check' : 'copy'} size={15} />
-          <span>{copied ? 'Скопировано' : 'Копировать'}</span>
-        </button>
-      </div>
-
-      {/* Форма ввода 6-значного кода */}
-      <form className="two-factor-form" onSubmit={handleSubmit} noValidate>
-        <div className="two-factor-form-header">
-          <h2 className="two-factor-form-title">Введите код из приложения</h2>
-          <p className="two-factor-form-subtitle">
-            Код обновляется каждые 30 секунд.
-          </p>
-        </div>
-
-        <CodeInput
-          id="totp-code"
-          label="ОДНОРАЗОВЫЙ КОД"
-          value={code}
-          onChange={setCode}
-          hint="Только 6 цифр"
-        />
-
-        <Button type="submit" variant="accent" disabled={!isCodeComplete}>
-          <span>Подтвердить и войти</span>
-          <Icon name="arrow-right" size={16} />
-        </Button>
-      </form>
-
-      <footer className="two-factor-footer">
-        Не закрывайте эту страницу, пока не сохраните аккаунт в приложении.
-      </footer>
     </CenteredLayout>
   );
 };

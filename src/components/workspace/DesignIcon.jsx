@@ -8,8 +8,19 @@ import darkArrow from '../../assets/workspace/e74b6.svg';
 import school from '../../assets/workspace/b3c05.svg';
 import student from '../../assets/workspace/10f2a.svg';
 import back from '../../assets/workspace/65674.svg';
+import development from '../../assets/interests/development.svg';
+import developmentSelected from '../../assets/interests/development-selected.svg';
+import analytics from '../../assets/interests/analytics.svg';
+import security from '../../assets/interests/security.svg';
+import design from '../../assets/interests/design.svg';
+import management from '../../assets/interests/management.svg';
+import managementSelected from '../../assets/interests/management-selected.svg';
+import science from '../../assets/interests/science.svg';
 
-const icons = { arrow, edit, check, location, darkArrow, school, schoolInactive, student, studentActive, back };
+const icons = {
+  arrow, edit, check, location, darkArrow, school, schoolInactive, student, studentActive, back,
+  development, developmentSelected, analytics, security, design, management, managementSelected, science,
+};
 
 export function DesignIcon({ name }) {
   return <img className="design-icon" src={icons[name]} alt="" aria-hidden="true" />;

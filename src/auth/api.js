@@ -46,5 +46,11 @@ export const verifyRegistration = (challengeId, code) =>
 export const verifyLogin = (challengeId, code) =>
   request('login/verify', { body: { challengeId, code, clientId } });
 
+export const requestPasswordReset = (email) =>
+  request('password/forgot', { body: { email } });
+
+export const resetPassword = (email, challengeId, code, newPassword) =>
+  request('password/reset', { body: { email, challengeId, code, newPassword } });
+
 export const listSessions = (accessToken) => request('sessions', { accessToken });
 export const logout = (accessToken) => request('logout', { accessToken });

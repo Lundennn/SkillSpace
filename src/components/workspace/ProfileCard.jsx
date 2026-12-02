@@ -22,11 +22,11 @@ export function ProfileCard({ profile, expanded = false }) {
         </dl>
         <p className="workspace-field-label">Предметы ЕГЭ</p>
         <ul className="workspace-tags workspace-tags--blue">
-          {subjects.map((subject) => <li key={subject}>✓ {subject}</li>)}
+          {(profile.subjects?.length ? profile.subjects : subjects).map((subject) => <li key={subject}>✓ {subject}</li>)}
         </ul>
         <p className="workspace-field-label">Интересы</p>
         <ul className="workspace-tags workspace-tags--lime">
-          {interests.map((interest) => <li key={interest}>✓ {interest}</li>)}
+          {(profile.interests?.length ? profile.interests : interests).map((interest) => <li key={interest}>✓ {interest}</li>)}
         </ul>
       </div>
       {expanded && <div className="profile-card__placeholder" role="img" aria-label="Место для изображения профиля" />}

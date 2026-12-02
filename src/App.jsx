@@ -10,6 +10,7 @@ import { EmailConfirmPage } from './pages/EmailConfirm/EmailConfirmPage';
 import { EmailConfirmationSuccessfulPage } from './pages/EmailConfirmationSuccessful/EmailConfirmationSuccessfulPage';
 import { TwoFactorPage } from './pages/TwoFactorPage/TwoFactorPage';
 import { ErrorPage } from './pages/ErrorPage/ErrorPage';
+import { PasswordRecoveryPage } from './pages/PasswordRecoveryPage/PasswordRecoveryPage';
 
 const Router = import.meta.env.MODE === 'github-pages' ? HashRouter : BrowserRouter;
 
@@ -24,6 +25,7 @@ function App() {
         {/* Вход и регистрация */}
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/login" element={session ? <Navigate to="/account" replace /> : <LoginPage />} />
+        <Route path="/password-recovery" element={<PasswordRecoveryPage />} />
 
         {/* Подтверждение почты и 2FA */}
         <Route path="/email-confirm" element={<EmailConfirmPage onSignIn={setSession} />} />

@@ -9,10 +9,12 @@ export const CenteredLayout = ({
                                  pageTitleAccent,
                                  pageSubtitle,
                                  cardMaxWidth = '510px',
+                                 pageClassName = '',
+                                 cardClassName = '',
                                  children,
                                }) => {
   return (
-    <div className="centered-page">
+    <div className={`centered-page ${pageClassName}`}>
       <header className="auth-header">
         <Link to="/" className="brand-logo" aria-label="СкиллСпейс — На главную">
           <span className="brand-logo__icon" aria-hidden="true">
@@ -55,7 +57,7 @@ export const CenteredLayout = ({
             </div>
           )}
 
-          <section className="centered-card">{children}</section>
+          <section className={`centered-card ${cardClassName}`}>{children}</section>
         </div>
       </main>
     </div>

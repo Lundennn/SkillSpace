@@ -66,7 +66,14 @@ export function readProfile() {
         education[role][field] = saved[role][field];
       }
     }
-    return { fullName: saved.fullName, age: saved.age, role: saved.role, ...education };
+    return {
+      fullName: saved.fullName,
+      age: saved.age,
+      role: saved.role,
+      ...education,
+      subjects: Array.isArray(saved.subjects) ? saved.subjects.filter((item) => typeof item === 'string') : [],
+      interests: Array.isArray(saved.interests) ? saved.interests.filter((item) => typeof item === 'string') : [],
+    };
   } catch {
     return null;
   }

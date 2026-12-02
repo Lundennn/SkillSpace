@@ -1,11 +1,24 @@
 import { useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Input } from '../../components/ui/Input';
 import { Button } from '../../components/ui/Button';
 import { WorkspaceBrand } from '../../components/workspace/WorkspaceHeader';
 import { DesignIcon } from '../../components/workspace/DesignIcon';
 import { readProfile } from '../../components/workspace/demoData';
 import './OnboardingPage.css';
+
+const examSubjects = [
+  'Русский язык', 'Профильная математика', 'Информатика', 'Физика', 'Обществознание',
+  'Химия', 'Биология', 'История', 'Литература', 'Иностранный язык',
+];
+const interestDirections = [
+  { id: 'development', title: 'Разработка', description: 'Приложения, сайты, сервисы', icon: 'development', selectedIcon: 'developmentSelected' },
+  { id: 'analytics', title: 'Аналитика', description: 'Данные, исследования, метрики', icon: 'analytics' },
+  { id: 'security', title: 'Безопасность', description: 'Защита систем и данных', icon: 'security' },
+  { id: 'design', title: 'Дизайн', description: 'Продукты и интерфейсы', icon: 'design' },
+  { id: 'management', title: 'Управление', description: 'Команды и продукты', icon: 'management', selectedIcon: 'managementSelected' },
+  { id: 'science', title: 'Наука', description: 'Исследования и технологии', icon: 'science' },
+];
 
 const steps = [
   ['Основные данные', 'ФИО и возраст'],
@@ -30,20 +43,30 @@ export function OnboardingPage() {
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const [profile, setProfile] = useState(() => readProfile() ?? {
-    fullName: '', age: '', role: 'school',
+    fullName: '', age: '', role: 'school', subjects: [], interests: [],
     school: { ...emptyEducation }, student: { ...emptyEducation },
   });
   const [storageError, setStorageError] = useState('');
-  const step = params.get('step') === 'education' ? 2 : 1;
+  const step = params.get('step') === 'interests' ? 3 : params.get('step') === 'education' ? 2 : 1;
   const school = profile.role === 'school';
   const education = profile[profile.role];
   const validBasics = profile.fullName.trim().split(/\s+/).length >= 2 &&
     Number.isInteger(Number(profile.age)) && Number(profile.age) >= 14 && Number(profile.age) <= 120;
   const validEducation = education.institution.trim() && education.level && education.year;
+  const validInterests = profile.subjects.length >= 2 && profile.interests.length >= 1;
   const year = new Date().getFullYear();
 
   function updateEducation(field, value) {
     setProfile({ ...profile, [profile.role]: { ...education, [field]: value } });
+  }
+
+  function toggleSelection(field, value) {
+    setProfile((current) => ({
+      ...current,
+      [field]: current[field].includes(value)
+        ? current[field].filter((item) => item !== value)
+        : [...current[field], value],
+    }));
   }
 
   function submit(event) {
@@ -56,7 +79,15 @@ export function OnboardingPage() {
       setParams({});
       return;
     }
-    if (!validEducation) return;
+    if (!validEducation) {
+      setParams({ step: 'education' });
+      return;
+    }
+    if (step === 2) {
+      setParams({ step: 'interests' });
+      return;
+    }
+    if (!validInterests) return;
     try {
       sessionStorage.setItem('skillspace.profile', JSON.stringify(profile));
       navigate('/dashboard');
@@ -68,7 +99,7 @@ export function OnboardingPage() {
   return (
     <div className="onboarding-page">
       <header className="onboarding-header">
-        <WorkspaceBrand onboarding />
+        <WorkspaceBrand onboarding={step === 1} />
         <div className="onboarding-progress">
           <ol aria-label="Шаги настройки">
             {steps.map(([title], index) => (
@@ -99,11 +130,12 @@ export function OnboardingPage() {
         </aside>
         <section className="onboarding-section" aria-labelledby="onboarding-title">
           <form className="onboarding-form" onSubmit={submit}>
-            <p className="workspace-eyebrow">{step === 1 ? 'Знакомство' : 'Текущий статус'}</p>
-            <h2 id="onboarding-title">{step === 1 ? 'Как к вам обращаться?' : 'Где вы учитесь?'}</h2>
+            <p className="workspace-eyebrow">{step === 1 ? 'Знакомство' : step === 2 ? 'Текущий статус' : 'Персональные рекомендации'}</p>
+            <h2 id="onboarding-title">{step === 1 ? 'Как к вам обращаться?' : step === 2 ? 'Где вы учитесь?' : 'Что планируете сдавать?'}</h2>
             <p className="onboarding-description">{step === 1
               ? 'Укажите настоящие данные — они будут использоваться в профиле и сертификатах.'
-              : 'Выберите вариант — набор вопросов изменится автоматически.'}</p>
+              : step === 2 ? 'Выберите вариант — набор вопросов изменится автоматически.'
+                : 'Выберите минимум два предмета ЕГЭ и хотя бы одно интересующее направление.'}</p>
             {step === 1 ? (
               <div className="onboarding-fields">
                 <Input id="full-name" label="Фамилия, имя и отчество" placeholder="Например, Александр Сергеевич Крылов"
@@ -116,7 +148,7 @@ export function OnboardingPage() {
                   <p id="age-hint">Минимальный возраст для самостоятельного использования сервиса — 14 лет.</p>
                 </div>
               </div>
-            ) : (
+            ) : step === 2 ? (
               <div className="onboarding-fields">
                 <div className="onboarding-roles" role="group" aria-label="Статус учёбы">
                   {[
@@ -148,15 +180,66 @@ export function OnboardingPage() {
                     value={education.specialty} onChange={(event) => updateEducation('specialty', event.target.value)} maxLength={200} />
                 </div>
               </div>
+            ) : (
+              <div className="onboarding-interest-fields">
+                <section className="onboarding-choice-section" aria-labelledby="exam-subjects-title">
+                  <div className="onboarding-choice-heading">
+                    <h3 id="exam-subjects-title">Предметы ЕГЭ</h3>
+                    <span>Выбрано: {profile.subjects.length}</span>
+                  </div>
+                  <div className="onboarding-subjects" role="group" aria-label="Предметы ЕГЭ">
+                    {examSubjects.map((subject) => {
+                      const selected = profile.subjects.includes(subject);
+                      return (
+                        <button
+                          key={subject}
+                          type="button"
+                          className={`onboarding-subject${selected ? ' is-selected' : ''}`}
+                          aria-pressed={selected}
+                          onClick={() => toggleSelection('subjects', subject)}
+                        >
+                          {selected && <DesignIcon name="check" />}{subject}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </section>
+
+                <section className="onboarding-choice-section" aria-labelledby="interest-directions-title">
+                  <div className="onboarding-choice-heading">
+                    <h3 id="interest-directions-title">Интересующие направления</h3>
+                    <span>Можно выбрать несколько</span>
+                  </div>
+                  <div className="onboarding-interest-grid" role="group" aria-label="Интересующие направления">
+                    {interestDirections.map((direction) => {
+                      const selected = profile.interests.includes(direction.title);
+                      return (
+                        <button
+                          key={direction.id}
+                          type="button"
+                          className={`onboarding-interest${selected ? ' is-selected' : ''}`}
+                          aria-pressed={selected}
+                          onClick={() => toggleSelection('interests', direction.title)}
+                        >
+                          <span className="onboarding-interest__icon">
+                            <DesignIcon name={selected && direction.selectedIcon ? direction.selectedIcon : direction.icon} />
+                          </span>
+                          <strong>{direction.title}</strong>
+                          <small>{direction.description}</small>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </section>
+              </div>
             )}
             {storageError && <p role="alert" className="form-error-text">{storageError}</p>}
             <div className={`onboarding-controls ${step === 1 ? 'onboarding-controls--first' : ''}`}>
-              {step === 2 && <button type="button" className="onboarding-back" onClick={() => setParams({})}><DesignIcon name="back" />Назад</button>}
-              <Button type="submit" fullWidth={false} disabled={step === 1 ? !validBasics : !validEducation}>
-                Продолжить <DesignIcon name="darkArrow" />
+              {step > 1 && <button type="button" className="onboarding-back" onClick={() => setParams(step === 3 ? { step: 'education' } : {})}><DesignIcon name="back" />Назад</button>}
+              <Button type="submit" fullWidth={false} disabled={step === 1 ? !validBasics : step === 2 ? !validEducation : !validInterests}>
+                {step === 3 ? 'Сохранить и продолжить' : 'Продолжить'} <DesignIcon name={step === 3 ? 'check' : 'darkArrow'} />
               </Button>
             </div>
-            <Link className="onboarding-preview" to="/dashboard">Посмотреть кабинет</Link>
           </form>
         </section>
       </main>

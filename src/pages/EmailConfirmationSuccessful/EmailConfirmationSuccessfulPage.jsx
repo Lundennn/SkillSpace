@@ -12,7 +12,9 @@ export const EmailConfirmationSuccessfulPage = () => {
     <CenteredLayout
       backText="К регистрации"
       backTo="/register"
-      cardMaxWidth="510px"
+      cardMaxWidth="576px"
+      pageClassName="email-confirmed-layout"
+      cardClassName="email-confirmed-card"
     >
       <div className="success-card-content">
         <div className="success-icon-circle" aria-hidden="true">
@@ -21,16 +23,16 @@ export const EmailConfirmationSuccessfulPage = () => {
 
         <h1 className="confirm-card-title">Почта подтверждена</h1>
         <p className="success-card-description">
-          Адрес привязан к вашему профилю. Теперь можно войти.
+          Адрес привязан к вашему профилю. Можно перейти к настройке дополнительной защиты.
         </p>
 
         <Button
           type="button"
           variant="accent"
           fullWidth={false}
-          onClick={() => navigate('/login', { replace: true })}
+          onClick={() => navigate('/2fa', { replace: true })}
         >
-          <span>Перейти ко входу</span>
+          <span>Настроить защиту</span>
           <Icon name="arrow-right" size={16} />
         </Button>
       </div>

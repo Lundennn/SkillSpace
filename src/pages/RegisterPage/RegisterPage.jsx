@@ -6,6 +6,8 @@ import { Input } from '../../components/ui/Input';
 import { Checkbox } from '../../components/ui/Checkbox';
 import { Button } from '../../components/ui/Button';
 import { Icon } from '../../components/ui/Icon';
+import registerChartBlue from '../../assets/auth/register-chart-blue.svg';
+import authChartLime from '../../assets/auth/auth-chart-lime.svg';
 
 export const RegisterPage = () => {
   const [email, setEmail] = useState('');
@@ -46,6 +48,7 @@ export const RegisterPage = () => {
       footerText="Уже есть аккаунт?"
       footerLinkText="Войти"
       footerLinkTo="/login"
+      promoArtwork={{ blue: registerChartBlue, lime: authChartLime }}
     >
       <form className="auth-form" onSubmit={handleSubmit}>
         <Input

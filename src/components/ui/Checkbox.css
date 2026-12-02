@@ -45,3 +45,8 @@
     font-size: 12px;
     color: var(--color-text-secondary);
 }
+
+.checkbox-input:focus-visible + .checkbox-custom {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
